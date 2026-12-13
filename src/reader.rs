@@ -45,8 +45,8 @@ impl FserReader {
         }
     }
 
-    pub fn title(&self) -> String {
-        self.ebook_title.clone()
+    pub fn title(&self) -> &str {
+        &self.ebook_title
     }
 
     pub fn meta(&self) -> EpubMetadata<'_> {
