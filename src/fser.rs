@@ -82,7 +82,7 @@ impl Fser {
                     note: None,
                 });
             if let Err(err) = save_bookmarks(&self.bookmarks) {
-                eprintln!("Failed to save bookmarks: {}", err);
+                eprintln!("Failed to save current state & bookmarks: {}", err);
             }
         }
         self.state = FserState::Quit;
