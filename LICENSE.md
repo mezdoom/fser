@@ -195,7 +195,7 @@ If you develop a new program, and you want it to be of the greatest possible use
 To do so, attach the following notices to the program. It is safest to attach them to the start of each source file to most effectively state the exclusion of warranty; and each file should have at least the “copyright” line and a pointer to where the full notice is found.
 
     fser (Frankly Simplish EPUB Reader) - A minimal, offline-only TUI EPUB reader.
-    Copyright (C) 2026 MaeroMono
+    Copyright (C) 2026 MEZDOOM
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
     the Free Software Foundation, either version 3 of the License, or
