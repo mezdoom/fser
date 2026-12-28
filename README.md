@@ -16,7 +16,7 @@ cargo install --locked fser
 
 ### From source
 ```bash
-cargo install --git https://codeberg.org/maero/fser --locked
+cargo install --git https://codeberg.org/mezdoom/fser --locked
 ```
 
 ## Configuration.
@@ -53,4 +53,4 @@ More arguments may or may not come in future updates.
 - [ ] ???
 
 ## License.
-GPL-3.0 only. Read more in [the license file](https://codeberg.org/maero/fser/src/branch/main/LICENSE.md).
+GPL-3.0 only. Read more in [the license file](https://codeberg.org/mezdoom/fser/src/branch/main/LICENSE.md).
