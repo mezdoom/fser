@@ -1,12 +1,12 @@
 [package]
 name = "fser"
 version = "0.6.1"
-authors = ["MaeroMono"]
+authors = ["MEZDOOM"]
 edition = "2024"
 license = "GPL-3.0"
 description = "A minimal, local-only TUI EPUB reader."
-repository = "https://codeberg.org/maero/fser"
-homepage = "https://maero.surge.sh/projects/fser/"
+repository = "https://codeberg.org/mezdoom/fser"
+homepage = "https://mezdoom.surge.sh/projects/fser/"
 readme = "README.md"
 keywords = ["tui", "epub", "reader"]
 categories = ["command-line-interface", "command-line-utilities"]
