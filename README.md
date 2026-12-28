@@ -14,7 +14,7 @@ Prerequisites:
 cargo install --locked fser
 ```
 
-### From source
+### Latest commit
 ```bash
 cargo install --git https://codeberg.org/mezdoom/fser --locked
 ```

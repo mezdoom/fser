@@ -7,7 +7,7 @@ use std::{
 use directories::ProjectDirs;
 
 fn save_path() -> Result<ProjectDirs> {
-    let dirs = ProjectDirs::from("sh.surge", "maero", "fser")
+    let dirs = ProjectDirs::from("sh.surge", "mezdoom", "fser")
         .ok_or_else(|| Error::new(ErrorKind::NotFound, "could not determine data directory"))?;
     Ok(dirs)
 }
