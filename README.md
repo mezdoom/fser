@@ -20,9 +20,17 @@ cargo install --git https://codeberg.org/mezdoom/fser --locked
 ```
 
 ## Configuration.
-There's no configuration screen inside fser, therefore you have to manually create and edit the config file yourself. The config file is located at:
+There's no configuration screen inside fser, therefore you have to manually create and edit the config file yourself.
+
+The configuration file is located at:
 - `~/.config/fser/config.toml` on Linux,
-- `%LOCALAPPDATA%\maero\fser\config\config.toml` on Windows.
+- `~/Library/Application Support/fser/config.toml` on macOS,
+- `%LOCALAPPDATA%\mezdoom\fser\config\config.toml` on Windows.
+
+Bookmarks and the last reading position are stored in the platform-specific data directory:
+- `~/.config/fser/bookmarks.toml` on Linux,
+- `~/Library/Application Support/fser/bookmarks.toml` on macOS,
+- `%LOCALAPPDATA%\mezdoom\fser\config\bookmarks.toml` on Windows.
 
 ### Config options:
 - `bookmarks` (boolean, true by default): enable or disable functionality of bookmarks.
@@ -34,7 +42,21 @@ There's no configuration screen inside fser, therefore you have to manually crea
 fser (path to epub)
 ```
 
-More arguments may or may not come in future updates.
+For a source checkout, build and run the same way:
+
+```bash
+cargo build --locked
+cargo run --locked -- (path to epub)
+```
+
+The last reading position is restored automatically when bookmarks are enabled.
+
+### Caveats.
+
+- The terminal must be at least 76x25; smaller terminals show a size warning.
+- No extra arguments yet.
+- Malformed or unusual EPUBs may fail to open or render incompletely.
+- Bookmarks and progress are enabled by default and stored locally. Disabling `bookmarks` in the config disables loading and saving both bookmarks and progress. This is to be decoupled soon.
 
 ## Binds.
 - q -- Save progress & quit fser
