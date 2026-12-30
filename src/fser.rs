@@ -3,15 +3,17 @@ use std::fmt::{Display, Formatter};
 use ratatui::widgets::ListState;
 
 use crate::{
-    bookmark::{Bookmark, FserSave, save_bookmarks},
+    bookmark::{Bookmark, FserBookmarks, save_bookmarks},
     config::FserConfig,
+    laststate::{FserLastState, save_last_state},
     reader::FserReader,
 };
 
 pub struct Fser {
     pub ebook_path: String,
     pub config: FserConfig,
-    pub bookmarks: FserSave,
+    pub last_state: FserLastState,
+    pub bookmarks: FserBookmarks,
     pub bookmarks_list: ListState,
     pub state: FserState,
     pub footer_notif: Option<String>, // currently inly used fir biikmarks..
@@ -49,7 +51,8 @@ impl Fser {
         Self {
             ebook_path: path,
             config: FserConfig::default(),
-            bookmarks: FserSave::default(),
+            last_state: FserLastState::default(),
+            bookmarks: FserBookmarks::default(),
             bookmarks_list: ListState::default().with_selected(Some(0)),
             state: FserState::Reading,
             footer_notif: None,
@@ -67,23 +70,26 @@ impl Fser {
     }
 
     pub fn save_and_quit(&mut self, reader: &FserReader) {
-        if self.config.bookmarks {
-            let (page_index, scroll) = reader.highlight();
-            self.bookmarks
-                .last_state
-                .entry(self.ebook_path.clone())
-                .and_modify(|bm| {
-                    bm.page_index = page_index;
-                    bm.scroll = scroll as u16;
-                })
-                .or_insert(Bookmark {
-                    page_index,
-                    scroll: scroll as u16,
-                    note: None,
-                });
-            if let Err(err) = save_bookmarks(&self.bookmarks) {
-                eprintln!("Failed to save current state & bookmarks: {}", err);
-            }
+        let (page_index, scroll) = reader.highlight();
+        self.last_state
+            .0
+            .entry(self.ebook_path.clone())
+            .and_modify(|bm| {
+                bm.page_index = page_index;
+                bm.scroll = scroll as u16;
+            })
+            .or_insert(Bookmark {
+                page_index,
+                scroll: scroll as u16,
+                note: None,
+            });
+        if let Err(err) = save_last_state(&self.last_state) {
+            eprintln!("Failed to save current state: {}", err);
+        }
+        if self.config.bookmarks
+            && let Err(err) = save_bookmarks(&self.bookmarks)
+        {
+            eprintln!("Failed to save bookmarks: {}", err);
         }
         self.state = FserState::Quit;
     }

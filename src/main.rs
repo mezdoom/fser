@@ -6,6 +6,7 @@ mod error;
 mod fser;
 mod fsercore;
 mod fsermain;
+mod laststate;
 mod meta;
 mod reader;
 
@@ -19,9 +20,10 @@ use ratatui::run;
 use rbook::Epub;
 
 use crate::{
-    bookmark::{FserSave, load_bookmarks},
+    bookmark::{FserBookmarks, load_bookmarks},
     config::{FserConfig, load_config},
     fser::Fser,
+    laststate::{FserLastState, load_last_state},
     reader::FserReader,
 };
 
@@ -54,18 +56,22 @@ fn main() {
         ));
         FserConfig::default()
     });
+    fser.last_state = load_last_state().unwrap_or_else(|err| {
+        fser.send_error(format!("Last state file is invalid. Details:\n{}", err));
+        FserLastState::default()
+    });
     if fser.config.bookmarks {
         fser.bookmarks = load_bookmarks().unwrap_or_else(|err| {
             fser.send_error(format!(
                 "Failed to load bookmarks; falling back to defaults. Details:\n{}",
                 err
             ));
-            FserSave::default()
+            FserBookmarks::default()
         });
     }
     let (page, line_offset): (usize, u16) = fser
-        .bookmarks
         .last_state
+        .0
         .get(&path_string)
         .map(|b| (b.page_index, b.scroll))
         .unwrap_or_else(|| (0, 0));

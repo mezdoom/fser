@@ -21,11 +21,7 @@ use crate::{
 };
 
 #[derive(Serialize, Deserialize, Default)]
-pub struct FserSave {
-    pub last_state: HashMap<String, Bookmark>, // automatically created bookmarks
-    pub bookmarks: HashMap<String, Vec<Bookmark>>, // manually created bookmarks
-                                               // key = path to ebook btw
-}
+pub struct FserBookmarks(pub HashMap<String, Vec<Bookmark>>);
 
 #[derive(Serialize, Deserialize, Default)]
 pub struct Bookmark {
@@ -44,8 +40,8 @@ fn build_bookmarks(fser: &Fser) -> (Vec<String>, Vec<BookmarkAction>) {
     let mut items = vec!["First page".to_string()];
     let mut actions = vec![BookmarkAction::FirstPage];
     if fser
-        .bookmarks
         .last_state
+        .0
         .get(&fser.ebook_path)
         .map(|s| s.page_index > 0 || s.scroll > 0)
         .unwrap_or(false)
@@ -53,7 +49,7 @@ fn build_bookmarks(fser: &Fser) -> (Vec<String>, Vec<BookmarkAction>) {
         items.push("Continue reading".to_string());
         actions.push(BookmarkAction::ContinueReading);
     }
-    if let Some(bookmarks) = fser.bookmarks.bookmarks.get(&fser.ebook_path) {
+    if let Some(bookmarks) = fser.bookmarks.0.get(&fser.ebook_path) {
         for b in bookmarks {
             items.push(format!(
                 "[{}/{}] {}",
@@ -95,7 +91,7 @@ pub fn handle_keys(fser: &mut Fser, reader: &mut FserReader, key: &KeyEvent) {
                         reader.jump_to_top();
                     }
                     BookmarkAction::ContinueReading => {
-                        if let Some(state) = fser.bookmarks.last_state.get(&fser.ebook_path) {
+                        if let Some(state) = fser.last_state.0.get(&fser.ebook_path) {
                             let (page_index, scroll) = (state.page_index, state.scroll);
                             reader.jump_to_chapter(page_index);
                             reader.jump_to_line(scroll as usize);
@@ -114,7 +110,7 @@ pub fn handle_keys(fser: &mut Fser, reader: &mut FserReader, key: &KeyEvent) {
     }
 }
 
-pub fn save_bookmarks(save: &FserSave) -> Result<()> {
+pub fn save_bookmarks(save: &FserBookmarks) -> Result<()> {
     let path = bookmarks_path()?;
     if let Some(parent) = path.parent() {
         create_dir_all(parent)?;
@@ -124,11 +120,11 @@ pub fn save_bookmarks(save: &FserSave) -> Result<()> {
     Ok(())
 }
 
-pub fn load_bookmarks() -> Result<FserSave> {
+pub fn load_bookmarks() -> Result<FserBookmarks> {
     let path = bookmarks_path()?;
     let contents = match read_to_string(&path) {
         Ok(contents) => contents,
-        Err(err) if err.kind() == ErrorKind::NotFound => return Ok(FserSave::default()),
+        Err(err) if err.kind() == ErrorKind::NotFound => return Ok(FserBookmarks::default()),
         Err(err) => return Err(err),
     };
     match from_str(&contents) {

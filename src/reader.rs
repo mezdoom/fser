@@ -220,7 +220,7 @@ impl FserReader {
         let path = fser.ebook_path.clone();
         let page = self.chapter_index;
         let scroll = self.line_offset.selected().unwrap_or_default() as u16;
-        if let Entry::Occupied(mut entry) = fser.bookmarks.bookmarks.entry(path) {
+        if let Entry::Occupied(mut entry) = fser.bookmarks.0.entry(path) {
             let bookmarks = entry.get_mut();
             let before = bookmarks.len();
             bookmarks.retain(|bm| !(bm.page_index == page && bm.scroll == scroll));
@@ -248,7 +248,7 @@ impl FserReader {
             },
         };
         let path = fser.ebook_path.clone();
-        let bookmark_added: bool = match fser.bookmarks.bookmarks.entry(path) {
+        let bookmark_added: bool = match fser.bookmarks.0.entry(path) {
             Entry::Occupied(mut entry) => {
                 let bookmarks = entry.get_mut();
                 bookmarks.push(new_bookmark);

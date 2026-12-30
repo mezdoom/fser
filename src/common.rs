@@ -12,6 +12,10 @@ fn save_path() -> Result<ProjectDirs> {
     Ok(dirs)
 }
 
+pub fn last_state_path() -> Result<PathBuf> {
+    Ok(save_path()?.data_dir().join("last-state.toml"))
+}
+
 pub fn bookmarks_path() -> Result<PathBuf> {
     Ok(save_path()?.data_dir().join("bookmarks.toml"))
 }
@@ -22,9 +26,10 @@ pub fn config_path() -> Result<PathBuf> {
 
 pub fn write(path: &Path, contents: &str) -> Result<()> {
     if let Ok(existing) = read_to_string(path)
-        && existing == contents {
-            return Ok(());
-        }
+        && existing == contents
+    {
+        return Ok(());
+    }
     let tmp_path = path.with_extension("tmp");
     let mut tmp = File::create(&tmp_path)?;
     tmp.write_all(contents.as_bytes())?;
