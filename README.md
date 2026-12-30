@@ -56,7 +56,6 @@ The last reading position is restored automatically when bookmarks are enabled.
 - The terminal must be at least 76x25; smaller terminals show a size warning.
 - No extra arguments yet.
 - Malformed or unusual EPUBs may fail to open or render incompletely.
-- Bookmarks and progress are enabled by default and stored locally. Disabling `bookmarks` in the config disables loading and saving both bookmarks and progress. This is to be decoupled soon.
 
 ## Binds.
 - q -- Save progress & quit fser
